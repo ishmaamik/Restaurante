@@ -1,4 +1,4 @@
-package com.restaurant_backend.demo;
+package com.restaurant_backend;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
