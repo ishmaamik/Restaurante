@@ -9,7 +9,7 @@ why- as you know- the architectural and system design decisions.
 So please bear it with me!
 
 
-Day 1 (13. 11. 2026)
+### Day 1 (13. 11. 2026)
 
 On Day 1, we have discussed the architecture design for this project, Restaurante.
 
@@ -54,3 +54,13 @@ The workflow is: the Customer can place Orders, the Cook can change the status o
 The Order module can have more than one OrderItem to keep track of each individual OrderItem. Whereas one OrderItem belongs to exactly one Order.
 
 So this was our first day: Planning the architecture before we begin coding
+
+
+### Day 2 and 3 (14.11.2026 & 15.11.2026)
+
+On Day 2 and 3, we started building the modules one by one. We started with our User module since this will be used in almost every other module.
+
+Under Users/Entity folder, we have UserRole.java and User.java. First of all, we currently have three User Roles- Customer, Cook and Manager.
+Accordingly we shaped our UserRole enum.
+
+Then we went for the User entity. For now our User entity is very simple. Each user just has an auto-generated id, name, email, password and role (which references the enum UserRole).
