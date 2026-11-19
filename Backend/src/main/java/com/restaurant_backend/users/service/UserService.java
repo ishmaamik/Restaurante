@@ -6,8 +6,13 @@ import com.restaurant_backend.users.entity.Role;
 import com.restaurant_backend.users.entity.User;
 import com.restaurant_backend.users.repository.UserRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 public class UserService {
     private PasswordEncoder passwordEncoder;
@@ -43,6 +48,39 @@ public class UserService {
                 savedUser.getEmail(),
                 savedUser.getRole()
         );
+    }
+
+    public UserResponse getUserByEmail(UserRequest userRequest){
+        String mail= userRequest.getEmail();
+
+        User user= userRepository.findByEmail(mail)
+                .orElseThrow(() -> new UsernameNotFoundException(
+                        "User with that email does not exist")
+                );
+
+        return new UserResponse(
+                user.getName(),
+                user.getEmail(),
+                user.getRole()
+        );
+    }
+
+    public List<UserResponse> getAllUsers(){
+        List<User> users= userRepository.findAll();
+
+        List<UserResponse> responses= new ArrayList<>();
+
+        for(User user: users){
+            UserResponse userResponse= new UserResponse(
+                    user.getName(),
+                    user.getEmail(),
+                    user.getRole()
+            );
+
+            responses.add(userResponse);
+        }
+
+        return responses;
     }
 
 
