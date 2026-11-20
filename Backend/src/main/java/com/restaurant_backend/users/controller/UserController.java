@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -27,6 +29,13 @@ public class UserController {
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUser(@PathVariable Integer Id){
         UserResponse userResponse= userService.getUserById(Id);
+
+        return ResponseEntity.status(HttpStatus.OK).body(userResponse);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<UserResponse>> getAllUsers(){
+        List<UserResponse> userResponse= userService.getAllUsers();
 
         return ResponseEntity.status(HttpStatus.OK).body(userResponse);
     }
