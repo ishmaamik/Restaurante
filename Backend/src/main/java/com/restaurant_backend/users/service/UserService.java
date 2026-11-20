@@ -65,6 +65,21 @@ public class UserService {
         );
     }
 
+    public UserResponse getUserById(Integer id){
+
+        User user= userRepository.findById(id)
+                .orElseThrow(() -> new UsernameNotFoundException(
+                        "User with that email does not exist")
+                );
+
+        return new UserResponse(
+                user.getId(),
+                user.getName(),
+                user.getEmail(),
+                user.getRole()
+        );
+    }
+
     public List<UserResponse> getAllUsers(){
         List<User> users= userRepository.findAll();
 

@@ -1,0 +1,33 @@
+package com.restaurant_backend.users.controller;
+
+import com.restaurant_backend.users.dto.UserRequest;
+import com.restaurant_backend.users.dto.UserResponse;
+import com.restaurant_backend.users.service.UserService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/users")
+public class UserController {
+    private final UserService userService;
+
+    public UserController(UserService userService){
+        this.userService= userService;
+    }
+
+    @PostMapping
+    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest userRequest){
+        UserResponse userResponse= userService.createUser(userRequest);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(userResponse);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponse> getUser(@PathVariable Integer Id){
+        UserResponse userResponse= userService.getUserById(Id);
+
+        return ResponseEntity.status(HttpStatus.OK).body(userResponse);
+    }
+}

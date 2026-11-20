@@ -6,6 +6,8 @@ import lombok.Data;
 @Data
 public class UserRequest {
 
+    private Integer id;
+
     @NotBlank
     private String name;
 
@@ -22,6 +24,13 @@ public class UserRequest {
     }
 
     public UserRequest(String name, String email, String password){
+        this.name= name;
+        this.email= email;
+        this.password= password;
+    }
+
+    public UserRequest(Integer id,  String name, String email, String password){
+        this.id= id;
         this.name= name;
         this.email= email;
         this.password= password;
