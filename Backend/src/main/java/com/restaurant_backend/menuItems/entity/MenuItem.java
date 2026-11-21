@@ -36,7 +36,7 @@ public class MenuItem {
 
     }
 
-    public MenuItem(String name, Double price, String imageUrl){
+    public MenuItem(String name, BigDecimal price, String imageUrl){
         this.name= name;
         this.price= price;
         this.imageUrl= imageUrl;
