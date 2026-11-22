@@ -20,7 +20,6 @@ public class MenuItem {
     @Column(nullable = false)
     private BigDecimal price;
 
-    @Column(nullable = false)
     private String imageUrl;
 
     @Column(nullable = false)
