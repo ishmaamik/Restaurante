@@ -7,7 +7,7 @@ import lombok.Data;
 import java.math.BigDecimal;
 
 @Data
-public class MenuItemRequest {
+public class MenuItem_RequestDTO {
 
     @NotBlank
     private Integer id;
