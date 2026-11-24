@@ -46,7 +46,8 @@ public class UserService {
         return new UserResponse(
                 savedUser.getName(),
                 savedUser.getEmail(),
-                savedUser.getRole()
+                savedUser.getRole(),
+                savedUser.getId()
         );
     }
 
@@ -61,7 +62,8 @@ public class UserService {
         return new UserResponse(
                 user.getName(),
                 user.getEmail(),
-                user.getRole()
+                user.getRole(),
+                user.getId()
         );
     }
 
@@ -73,10 +75,10 @@ public class UserService {
                 );
 
         return new UserResponse(
-                user.getId(),
                 user.getName(),
                 user.getEmail(),
-                user.getRole()
+                user.getRole(),
+                user.getId()
         );
     }
 
@@ -89,7 +91,8 @@ public class UserService {
             UserResponse userResponse= new UserResponse(
                     user.getName(),
                     user.getEmail(),
-                    user.getRole()
+                    user.getRole(),
+                    user.getId()
             );
 
             responses.add(userResponse);
