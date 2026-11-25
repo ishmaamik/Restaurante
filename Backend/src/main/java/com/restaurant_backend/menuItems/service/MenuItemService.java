@@ -5,6 +5,7 @@ import com.restaurant_backend.menuItems.dto.MenuItem_ResponseDTO;
 import com.restaurant_backend.menuItems.entity.MenuItem;
 import com.restaurant_backend.menuItems.repository.MenuItemRepository;
 import jakarta.persistence.EntityExistsException;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.awt.*;
@@ -38,6 +39,20 @@ public class MenuItemService {
                 savedItem.getPrice(),
                 savedItem.getImageUrl(),
                 savedItem.isAvailable()
+        );
+    }
+
+    public MenuItem_ResponseDTO getItem(Integer id){
+
+        MenuItem menuItem= menuItemRepository.findById(id).orElseThrow(
+              () -> new EntityNotFoundException("Item with this id does not exist")
+        );
+
+        return new MenuItem_ResponseDTO(
+                menuItem.getName(),
+                menuItem.getPrice(),
+                menuItem.getImageUrl(),
+                menuItem.isAvailable()
         );
     }
 }
