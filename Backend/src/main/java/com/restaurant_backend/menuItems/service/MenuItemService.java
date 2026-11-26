@@ -8,7 +8,9 @@ import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+
 
 @Service
 public class MenuItemService {
@@ -54,5 +56,24 @@ public class MenuItemService {
                 menuItem.getImageUrl(),
                 menuItem.isAvailable()
         );
+    }
+
+    public List<MenuItem_ResponseDTO> getAllItems(){
+        List<MenuItem> itemsList= menuItemRepository.findAll();
+
+        List<MenuItem_ResponseDTO> responses= new ArrayList<>();
+
+        for(MenuItem items: itemsList){
+            MenuItem_ResponseDTO menuItem_Response= new MenuItem_ResponseDTO(
+                    items.getName(),
+                    items.getPrice(),
+                    items.getImageUrl(),
+                    items.isAvailable()
+            );
+            
+            responses.add(menuItem_Response);
+        }
+
+        return responses;
     }
 }
