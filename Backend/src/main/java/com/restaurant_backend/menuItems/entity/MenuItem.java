@@ -26,6 +26,9 @@ public class MenuItem {
     private boolean available;
 
     @Column(nullable = false)
+    private boolean deleted;
+
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @Column(nullable = false)
