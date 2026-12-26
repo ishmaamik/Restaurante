@@ -75,6 +75,8 @@ public class PaymentService {
                         new EntityNotFoundException("Payment does not exist")
                 );
 
+        requireOwnerOrManager(payment.getOrder());
+
         return convertToDTO(payment);
     }
 
@@ -101,6 +103,8 @@ public class PaymentService {
                                 "Payment for this order does not exist"
                         )
                 );
+
+        requireOwnerOrManager(payment.getOrder());
 
         return convertToDTO(payment);
     }
@@ -156,6 +160,20 @@ public class PaymentService {
 
         if (!order.getUser().getEmail().equals(email)) {
             throw new AccessDeniedException("You cannot access this order");
+        }
+    }
+
+    private void requireOwnerOrManager(Order order) {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        boolean isManager = authentication.getAuthorities()
+                .stream()
+                .anyMatch(a -> "ROLE_MANAGER".equals(a.getAuthority()));
+
+        if (!isManager) {
+            requireOwner(order);
         }
     }
 }
