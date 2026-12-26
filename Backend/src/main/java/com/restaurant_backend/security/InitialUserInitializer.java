@@ -28,7 +28,7 @@ public class InitialUserInitializer {
                 return;
             }
 
-            if (userRepository.existsByEmail(email)) {
+            if (userRepository.existsByEmail(email.trim().toLowerCase())) {
                 return;
             }
 
