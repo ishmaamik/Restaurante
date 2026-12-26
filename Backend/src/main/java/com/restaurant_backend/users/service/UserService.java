@@ -74,7 +74,7 @@ public class UserService {
 
         User user= userRepository.findById(id)
                 .orElseThrow(() -> new UsernameNotFoundException(
-                        "User with that email does not exist")
+                        "User with that id does not exist")
                 );
 
         return new UserResponse(
