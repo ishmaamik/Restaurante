@@ -36,12 +36,15 @@ public class MenuItemService {
 
         MenuItem savedItem= menuItemRepository.save(menuItem);
 
-        return new MenuItem_ResponseDTO(
+        MenuItem_ResponseDTO response= new MenuItem_ResponseDTO(
                 savedItem.getName(),
                 savedItem.getPrice(),
                 savedItem.getImageUrl(),
                 savedItem.isAvailable()
         );
+        response.setId(savedItem.getId());
+
+        return response;
     }
 
     public MenuItem_ResponseDTO getItem(Integer id){
@@ -50,12 +53,15 @@ public class MenuItemService {
               () -> new EntityNotFoundException("Item with this id does not exist")
         );
 
-        return new MenuItem_ResponseDTO(
+        MenuItem_ResponseDTO response= new MenuItem_ResponseDTO(
                 menuItem.getName(),
                 menuItem.getPrice(),
                 menuItem.getImageUrl(),
                 menuItem.isAvailable()
         );
+        response.setId(menuItem.getId());
+
+        return response;
     }
 
     public List<MenuItem_ResponseDTO> getAllItems(){
@@ -71,6 +77,7 @@ public class MenuItemService {
                     items.isAvailable()
             );
             
+            menuItem_Response.setId(items.getId());
             responses.add(menuItem_Response);
         }
 
