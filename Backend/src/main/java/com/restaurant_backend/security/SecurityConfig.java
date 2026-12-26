@@ -148,7 +148,8 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/orders/user/**"
+                                "/api/orders/my-orders",
+                                "/api/orders/my-orders/**"
                         ).hasRole("CUSTOMER")
 
                         .requestMatchers(
