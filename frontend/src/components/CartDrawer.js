@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/context/auth';
 import { useCart } from '@/context/cart';
 import { useToast } from '@/context/toast';
 import { api } from '@/lib/api';
@@ -19,7 +18,6 @@ export default function CartDrawer() {
 
 function Drawer({ close }) {
   const { quantities, setQuantity, clear } = useCart();
-  const { user } = useAuth();
   const { data: menu, error: menuError, reload } = useLoad(api.menu);
   const [table, setTable] = useState('');
   const [error, setError] = useState('');
@@ -47,11 +45,6 @@ function Drawer({ close }) {
 
   const placeOrder = async (event) => {
     event.preventDefault();
-    if (!user) {
-      close();
-      router.push('/login');
-      return;
-    }
     setBusy(true);
     setError('');
     try {
@@ -105,7 +98,7 @@ function Drawer({ close }) {
           </label>
           <div className="total"><span>Total</span><strong>{money(total)}</strong></div>
           <button className="btn primary wide" disabled={busy || soldOut || lines.length === 0}>
-            {!user ? 'Sign in to order' : busy ? 'Placing…' : 'Place order'}
+            {busy ? 'Placing…' : 'Place order'}
           </button>
         </form>
       </aside>

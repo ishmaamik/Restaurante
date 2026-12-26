@@ -15,7 +15,7 @@ function Frame({ children }) {
     <>
       <Navbar />
       <main className="container">{children}</main>
-      {(!user || user.role === 'CUSTOMER') && <CartDrawer />}
+      {user?.role === 'CUSTOMER' && <CartDrawer />}
       <footer className="footer">Restaurante · cooked to order</footer>
     </>
   );

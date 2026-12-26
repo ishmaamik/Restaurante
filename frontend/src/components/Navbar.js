@@ -16,7 +16,7 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const { count, setOpen } = useCart();
   const pathname = usePathname();
-  const canShop = !user || user.role === 'CUSTOMER';
+  const canShop = user?.role === 'CUSTOMER';
 
   // A full reload so no guarded page redirects to login on the way out
   const signOut = () => {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import DishArt from '@/components/DishArt';
 import { Empty, ErrorNote, Loading } from '@/components/ui';
 import { useAuth } from '@/context/auth';
@@ -16,7 +17,7 @@ export default function MenuPage() {
   const { quantities, add, setOpen, count } = useCart();
   const [query, setQuery] = useState('');
   const toast = useToast();
-  const canShop = !user || user.role === 'CUSTOMER';
+  const canShop = user?.role === 'CUSTOMER';
 
   const shown = (menu || []).filter((item) => item.name.toLowerCase().includes(query.trim().toLowerCase()));
 
@@ -52,6 +53,11 @@ export default function MenuPage() {
             <div className="dish-body">
               <h3>{item.name}</h3>
               <span className="price">{money(item.price)}</span>
+              {!user && (
+                item.available
+                  ? <Link className="btn ghost" href="/login">Sign in to order</Link>
+                  : <button className="btn ghost" disabled>Sold out</button>
+              )}
               {canShop && (
                 <button
                   className="btn primary"
