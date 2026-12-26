@@ -103,4 +103,16 @@ public class MenuItemService {
 
         return getItem(id);
     }
+
+    public MenuItem_ResponseDTO updateAvailability(Integer id, boolean available){
+
+        MenuItem menuItem= menuItemRepository.findById(id).orElseThrow(
+                () -> new EntityNotFoundException("Item with this id does not exist")
+        );
+
+        menuItem.setAvailable(available);
+        menuItemRepository.save(menuItem);
+
+        return getItem(id);
+    }
 }
