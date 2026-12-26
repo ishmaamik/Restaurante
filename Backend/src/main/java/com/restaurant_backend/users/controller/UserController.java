@@ -26,6 +26,18 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(userResponse);
     }
 
+    @GetMapping("/me")
+    public ResponseEntity<UserResponse> getCurrentUser(
+            Authentication authentication
+    ) {
+
+        String email = authentication.getName();
+
+        UserResponse response = userService.getUserByEmail(email);
+
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUser(@PathVariable Integer Id){
         UserResponse userResponse= userService.getUserById(Id);
