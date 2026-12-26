@@ -24,7 +24,7 @@ public class MenuItemService {
     public MenuItem_ResponseDTO createItem(MenuItem_RequestDTO menuItemRequestDTO){
         String name= menuItemRequestDTO.getName();
 
-        boolean exists= menuItemRepository.existsByName(name);
+        boolean exists= menuItemRepository.existsByNameAndDeletedFalse(name);
 
         if(exists) throw new EntityExistsException("Item with this name already exists");
 
@@ -49,7 +49,7 @@ public class MenuItemService {
 
     public MenuItem_ResponseDTO getItem(Integer id){
 
-        MenuItem menuItem= menuItemRepository.findById(id).orElseThrow(
+        MenuItem menuItem= menuItemRepository.findByIdAndDeletedFalse(id).orElseThrow(
               () -> new EntityNotFoundException("Item with this id does not exist")
         );
 
@@ -65,7 +65,7 @@ public class MenuItemService {
     }
 
     public List<MenuItem_ResponseDTO> getAllItems(){
-        List<MenuItem> itemsList= menuItemRepository.findAll();
+        List<MenuItem> itemsList= menuItemRepository.findByDeletedFalse();
 
         List<MenuItem_ResponseDTO> responses= new ArrayList<>();
 
@@ -86,13 +86,13 @@ public class MenuItemService {
 
     public MenuItem_ResponseDTO updateItem(Integer id, MenuItem_RequestDTO menuItemRequestDTO){
 
-        MenuItem menuItem= menuItemRepository.findById(id).orElseThrow(
+        MenuItem menuItem= menuItemRepository.findByIdAndDeletedFalse(id).orElseThrow(
                 () -> new EntityNotFoundException("Item with this id does not exist")
         );
 
         String name= menuItemRequestDTO.getName();
 
-        if(!name.equals(menuItem.getName()) && menuItemRepository.existsByName(name))
+        if(!name.equals(menuItem.getName()) && menuItemRepository.existsByNameAndDeletedFalse(name))
             throw new EntityExistsException("Item with this name already exists");
 
         menuItem.setName(name);
@@ -106,7 +106,7 @@ public class MenuItemService {
 
     public MenuItem_ResponseDTO updateAvailability(Integer id, boolean available){
 
-        MenuItem menuItem= menuItemRepository.findById(id).orElseThrow(
+        MenuItem menuItem= menuItemRepository.findByIdAndDeletedFalse(id).orElseThrow(
                 () -> new EntityNotFoundException("Item with this id does not exist")
         );
 
