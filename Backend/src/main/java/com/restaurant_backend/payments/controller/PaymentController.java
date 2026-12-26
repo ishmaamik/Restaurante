@@ -81,4 +81,11 @@ public class PaymentController {
 
         return ResponseEntity.ok(response);
     }
+
+    // Get the authenticated customer's payments
+    @GetMapping("/my-payments")
+    public ResponseEntity<List<Payment_ResponseDTO>> getMyPayments() {
+
+        return ResponseEntity.ok(paymentService.getMyPayments());
+    }
 }
