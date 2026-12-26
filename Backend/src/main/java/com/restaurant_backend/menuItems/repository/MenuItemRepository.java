@@ -13,4 +13,10 @@ public interface MenuItemRepository extends JpaRepository<MenuItem, Integer>{
     boolean existsByNameAndAvailableTrue(String name);
 
     List<MenuItem> findByAvailableTrue();
+
+    boolean existsByNameAndDeletedFalse(String name);
+
+    Optional<MenuItem> findByIdAndDeletedFalse(Integer id);
+
+    List<MenuItem> findByDeletedFalse();
 }
