@@ -215,7 +215,7 @@ public class OrderService {
             itemResponses.add(itemResponse);
         }
 
-        return new Order_ResponseDTO(
+        Order_ResponseDTO response = new Order_ResponseDTO(
                 order.getId(),
                 order.getUser().getId(),
                 order.getTableNumber(),
@@ -224,5 +224,9 @@ public class OrderService {
                 order.getStatus(),
                 order.getCreatedAt()
         );
+
+        response.setCustomerName(order.getUser().getName());
+
+        return response;
     }
 }
