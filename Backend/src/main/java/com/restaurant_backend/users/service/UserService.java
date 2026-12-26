@@ -27,7 +27,9 @@ public class UserService {
 
     public UserResponse createUser(UserRequest userRequest){
 
-        if(userRepository.existsByEmail(userRequest.getEmail())){
+        String email= userRequest.getEmail().trim().toLowerCase();
+
+        if(userRepository.existsByEmail(email)){
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "User with this email already exists"
@@ -38,7 +40,7 @@ public class UserService {
 
         User user= new User(
                 userRequest.getName(),
-                userRequest.getEmail(),
+                email,
                 hashedPassword,
                 Role.CUSTOMER
         );
