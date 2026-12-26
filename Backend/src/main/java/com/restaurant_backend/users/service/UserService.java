@@ -37,8 +37,8 @@ public class UserService {
         String hashedPassword= passwordEncoder.encode(userRequest.getPassword());
 
         User user= new User(
-                userRequest.getEmail(),
                 userRequest.getName(),
+                userRequest.getEmail(),
                 hashedPassword,
                 Role.CUSTOMER
         );
