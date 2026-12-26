@@ -176,4 +176,20 @@ public class PaymentService {
             requireOwner(order);
         }
     }
+
+    @Transactional(readOnly = true)
+    public List<Payment_ResponseDTO> getMyPayments() {
+
+        String email = SecurityContextHolder.getContext()
+                .getAuthentication()
+                .getName();
+
+        List<Payment_ResponseDTO> responses = new ArrayList<>();
+
+        for (Payment payment : paymentRepository.findByOrder_User_Email(email)) {
+            responses.add(convertToDTO(payment));
+        }
+
+        return responses;
+    }
 }
