@@ -47,4 +47,13 @@ public class MenuItemController {
 
         return ResponseEntity.ok(response);
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<MenuItem_ResponseDTO> updateItem(
+            @PathVariable Integer id,
+            @Valid @RequestBody MenuItem_RequestDTO menuItemRequestDTO) {
+
+        return ResponseEntity.ok(
+                menuItemService.updateItem(id, menuItemRequestDTO));
+    }
 }
