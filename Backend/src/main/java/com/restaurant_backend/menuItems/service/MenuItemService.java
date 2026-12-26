@@ -115,4 +115,16 @@ public class MenuItemService {
 
         return getItem(id);
     }
+
+    // Soft delete, because past orders still refer to the item
+    public void deleteItem(Integer id){
+
+        MenuItem menuItem= menuItemRepository.findByIdAndDeletedFalse(id).orElseThrow(
+                () -> new EntityNotFoundException("Item with this id does not exist")
+        );
+
+        menuItem.setDeleted(true);
+        menuItem.setAvailable(false);
+        menuItemRepository.save(menuItem);
+    }
 }
