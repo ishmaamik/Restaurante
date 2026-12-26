@@ -51,8 +51,7 @@ public class UserService {
         );
     }
 
-    public UserResponse getUserByEmail(UserRequest userRequest){
-        String mail= userRequest.getEmail();
+    public UserResponse getUserByEmail(String mail){
 
         User user= userRepository.findByEmail(mail)
                 .orElseThrow(() -> new UsernameNotFoundException(

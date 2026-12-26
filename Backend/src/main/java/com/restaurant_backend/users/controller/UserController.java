@@ -1,5 +1,5 @@
 package com.restaurant_backend.users.controller;
-
+import org.springframework.security.core.Authentication;
 import com.restaurant_backend.users.dto.UserRequest;
 import com.restaurant_backend.users.dto.UserResponse;
 import com.restaurant_backend.users.service.UserService;

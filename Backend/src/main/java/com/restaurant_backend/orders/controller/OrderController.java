@@ -9,6 +9,10 @@ import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,44 +27,60 @@ public class OrderController {
         this.orderService = orderService;
     }
 
+    // Create a new order
     @PostMapping
     public ResponseEntity<Order_ResponseDTO> createOrder(
-            @Valid @RequestBody Order_RequestDTO requestDTO
+            @Valid @RequestBody Order_RequestDTO requestDTO,
+            @AuthenticationPrincipal Jwt jwt
     ) {
 
-        Order_ResponseDTO response = orderService.createOrder(requestDTO);
+        Integer userId = jwt.getClaim("userId");
+
+        Order_ResponseDTO response =
+                orderService.createOrder(requestDTO, userId);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Order_ResponseDTO> getOrder(
-            @PathVariable Integer id
-    ) {
-
-        Order_ResponseDTO response = orderService.getOrder(id);
-
-        return ResponseEntity.ok(response);
-    }
-
+    // Get all orders (Manager and Cook)
     @GetMapping
     public ResponseEntity<List<Order_ResponseDTO>> getAllOrders() {
 
-        List<Order_ResponseDTO> response = orderService.getAllOrders();
+        List<Order_ResponseDTO> responses = orderService.getAllOrders();
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(responses);
     }
 
-    @GetMapping("/user/{userId}")
-    public ResponseEntity<List<Order_ResponseDTO>> getUserOrders(
-            @PathVariable Integer userId
+    // Get the authenticated customer's orders
+    @GetMapping("/my-orders")
+    public ResponseEntity<List<Order_ResponseDTO>> getMyOrders(
+            @AuthenticationPrincipal Jwt jwt
     ) {
 
-        List<Order_ResponseDTO> response = orderService.getUserOrders(userId);
+        Integer userId = jwt.getClaim("userId");
+
+        List<Order_ResponseDTO> responses =
+                orderService.getOrdersByUserId(userId);
+
+        return ResponseEntity.ok(responses);
+    }
+
+    // Get a particular order belonging to the authenticated customer
+    @GetMapping("/my-orders/{orderId}")
+    public ResponseEntity<Order_ResponseDTO> getMyOrder(
+            @PathVariable Integer orderId,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+
+        Integer userId = jwt.getClaim("userId");
+
+        Order_ResponseDTO response =
+                orderService.getOrderById(orderId, userId);
 
         return ResponseEntity.ok(response);
     }
 
+    // Update order status (Manager and Cook)
     @PatchMapping("/{id}/status")
     public ResponseEntity<Order_ResponseDTO> updateOrderStatus(
             @PathVariable Integer id,
