@@ -1,5 +1,6 @@
 package com.restaurant_backend.users.service;
 
+import com.restaurant_backend.users.dto.StaffRequest;
 import com.restaurant_backend.users.dto.UserRequest;
 import com.restaurant_backend.users.dto.UserResponse;
 import com.restaurant_backend.users.entity.Role;
@@ -104,5 +105,20 @@ public class UserService {
         return responses;
     }
 
+    public UserResponse createStaff(StaffRequest request){
 
+        UserResponse response= createUser(new UserRequest(
+                request.getName(),
+                request.getEmail(),
+                request.getPassword()
+        ));
+
+        User user= userRepository.findById(response.getId()).orElseThrow();
+        user.setRole(request.getRole());
+        userRepository.save(user);
+
+        response.setRole(request.getRole());
+
+        return response;
+    }
 }
