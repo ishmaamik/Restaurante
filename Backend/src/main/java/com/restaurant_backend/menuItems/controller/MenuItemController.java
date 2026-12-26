@@ -65,4 +65,12 @@ public class MenuItemController {
         return ResponseEntity.ok(
                 menuItemService.updateAvailability(id, available));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteItem(@PathVariable Integer id) {
+
+        menuItemService.deleteItem(id);
+
+        return ResponseEntity.noContent().build();
+    }
 }
