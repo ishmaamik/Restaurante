@@ -45,6 +45,13 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
+    public OrderItem(MenuItem menuItem, Integer quantity) {
+        this.menuItem = menuItem;
+        this.itemName = menuItem.getName();
+        this.unitPrice = menuItem.getPrice();
+        this.quantity = quantity;
+    }
+
     public BigDecimal getSubtotal() {
         return unitPrice.multiply(BigDecimal.valueOf(quantity));
     }
