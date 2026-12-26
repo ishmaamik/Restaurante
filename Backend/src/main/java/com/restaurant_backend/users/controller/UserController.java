@@ -1,6 +1,6 @@
 package com.restaurant_backend.users.controller;
 import org.springframework.security.core.Authentication;
-import com.restaurant_backend.users.dto.UserRequest;
+import com.restaurant_backend.users.dto.StaffRequest;
 import com.restaurant_backend.users.dto.UserResponse;
 import com.restaurant_backend.users.service.UserService;
 import jakarta.validation.Valid;
@@ -20,8 +20,8 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest userRequest){
-        UserResponse userResponse= userService.createUser(userRequest);
+    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid StaffRequest staffRequest){
+        UserResponse userResponse= userService.createStaff(staffRequest);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(userResponse);
     }
