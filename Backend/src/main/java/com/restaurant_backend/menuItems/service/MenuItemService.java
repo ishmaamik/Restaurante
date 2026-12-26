@@ -83,4 +83,24 @@ public class MenuItemService {
 
         return responses;
     }
+
+    public MenuItem_ResponseDTO updateItem(Integer id, MenuItem_RequestDTO menuItemRequestDTO){
+
+        MenuItem menuItem= menuItemRepository.findById(id).orElseThrow(
+                () -> new EntityNotFoundException("Item with this id does not exist")
+        );
+
+        String name= menuItemRequestDTO.getName();
+
+        if(!name.equals(menuItem.getName()) && menuItemRepository.existsByName(name))
+            throw new EntityExistsException("Item with this name already exists");
+
+        menuItem.setName(name);
+        menuItem.setPrice(menuItemRequestDTO.getPrice());
+        menuItem.setImageUrl(menuItemRequestDTO.getImageUrl());
+
+        menuItemRepository.save(menuItem);
+
+        return getItem(id);
+    }
 }
