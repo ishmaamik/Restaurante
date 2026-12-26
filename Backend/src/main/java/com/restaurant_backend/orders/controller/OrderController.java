@@ -34,7 +34,7 @@ public class OrderController {
             @AuthenticationPrincipal Jwt jwt
     ) {
 
-        Integer userId = jwt.getClaim("userId");
+        Integer userId = ((Number) jwt.getClaim("userId")).intValue();
 
         Order_ResponseDTO response =
                 orderService.createOrder(requestDTO, userId);
@@ -57,7 +57,7 @@ public class OrderController {
             @AuthenticationPrincipal Jwt jwt
     ) {
 
-        Integer userId = jwt.getClaim("userId");
+        Integer userId = ((Number) jwt.getClaim("userId")).intValue();
 
         List<Order_ResponseDTO> responses =
                 orderService.getOrdersByUserId(userId);
@@ -72,7 +72,7 @@ public class OrderController {
             @AuthenticationPrincipal Jwt jwt
     ) {
 
-        Integer userId = jwt.getClaim("userId");
+        Integer userId = ((Number) jwt.getClaim("userId")).intValue();
 
         Order_ResponseDTO response =
                 orderService.getOrderById(orderId, userId);
