@@ -16,4 +16,6 @@ public class Payment_RequestDTO {
 
     @NotNull(message = "Payment method is required")
     private PaymentMethod paymentMethod;
+
+    private String transactionId;
 }
