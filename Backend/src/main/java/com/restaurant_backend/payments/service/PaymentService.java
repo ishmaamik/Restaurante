@@ -49,18 +49,19 @@ public class PaymentService {
 
         requireOwner(order);
 
-        boolean paymentExists = paymentRepository.existsByOrder_Id(orderId);
+        Payment payment = paymentRepository.findByOrder_Id(orderId)
+                .orElse(null);
 
-        if (paymentExists) {
+        if (payment == null) {
+            payment = new Payment(order, requestDTO.getPaymentMethod());
+        } else if (payment.getStatus() == PaymentStatus.FAILED) {
+            payment.setPaymentMethod(requestDTO.getPaymentMethod());
+            payment.setStatus(PaymentStatus.PENDING);
+        } else {
             throw new EntityExistsException(
                     "Payment already exists for this order"
             );
         }
-
-        Payment payment = new Payment(
-                order,
-                requestDTO.getPaymentMethod()
-        );
 
         payment.setTransactionId(requestDTO.getTransactionId());
 
