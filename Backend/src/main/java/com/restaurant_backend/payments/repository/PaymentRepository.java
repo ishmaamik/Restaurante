@@ -14,4 +14,6 @@ public interface PaymentRepository extends JpaRepository<Payment, Integer> {
     boolean existsByOrder_Id(Integer orderId);
 
     List<Payment> findByStatus(PaymentStatus status);
+
+    List<Payment> findByOrder_User_Email(String email);
 }
