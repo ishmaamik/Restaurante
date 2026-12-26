@@ -62,6 +62,8 @@ public class PaymentService {
                 requestDTO.getPaymentMethod()
         );
 
+        payment.setTransactionId(requestDTO.getTransactionId());
+
         Payment savedPayment = paymentRepository.save(payment);
 
         return convertToDTO(savedPayment);
