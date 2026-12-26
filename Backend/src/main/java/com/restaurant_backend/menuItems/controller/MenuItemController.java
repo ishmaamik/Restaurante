@@ -56,4 +56,13 @@ public class MenuItemController {
         return ResponseEntity.ok(
                 menuItemService.updateItem(id, menuItemRequestDTO));
     }
+
+    @PatchMapping("/{id}/availability")
+    public ResponseEntity<MenuItem_ResponseDTO> updateAvailability(
+            @PathVariable Integer id,
+            @RequestParam boolean available) {
+
+        return ResponseEntity.ok(
+                menuItemService.updateAvailability(id, available));
+    }
 }
