@@ -37,4 +37,6 @@ public class Order_ResponseDTO {
         this.status = status;
         this.createdAt = createdAt;
     }
+
+    private String customerName;
 }
