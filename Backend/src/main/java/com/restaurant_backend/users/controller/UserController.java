@@ -39,7 +39,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponse> getUser(@PathVariable Integer Id){
+    public ResponseEntity<UserResponse> getUser(@PathVariable("id") Integer Id){
         UserResponse userResponse= userService.getUserById(Id);
 
         return ResponseEntity.status(HttpStatus.OK).body(userResponse);
